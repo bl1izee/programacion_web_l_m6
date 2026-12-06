@@ -1,0 +1,29 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "ana",
+      "email": "ana@ejemplo.com",
+      "password": "password123"
+    },
+    {
+      "username": "pablo-guachi",
+      "email": "pablo@test.com",
+      "password": "123456",
+      "id": "gqucmqCTNEA"
+    },
+    {
+      "username": "test1",
+      "email": "test1@gmail.com",
+      "password": "test123456",
+      "id": "3Oiu2uMsrNU"
+    },
+    {
+      "username": "test2",
+      "email": "test2@gmail.com",
+      "password": "Test123456",
+      "id": "RyCi1z9W4ZE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
