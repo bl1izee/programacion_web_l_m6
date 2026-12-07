@@ -23,6 +23,18 @@
       "email": "test2@gmail.com",
       "password": "Test123456",
       "id": "RyCi1z9W4ZE"
+    },
+    {
+      "username": "test3",
+      "email": "test3@gmail.com",
+      "password": "test123456",
+      "id": "ItBY0uD-Qeg"
+    },
+    {
+      "username": "test4",
+      "email": "test4@gmail.com",
+      "password": "test123456",
+      "id": "pbuhg-kYpWc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

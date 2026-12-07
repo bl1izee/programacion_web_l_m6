@@ -59,6 +59,7 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
         return;
       }
 
+      // Al estar en lado del cliente, la IA me ha dicho que use push() en vez de redirect()
       router.push(`/user/${data.slug}`);
     } catch {
       // Si la api no responde, lo guardamos y mostramos
