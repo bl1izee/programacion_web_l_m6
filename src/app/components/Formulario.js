@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
 const loginSchema = z.object({
-  email: z.string().email('Correo electrónico no válido'),
+  email: z.email('Correo electrónico no válido'),
   password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
 });
 
@@ -20,7 +20,7 @@ const registerSchema = loginSchema.extend({
     .regex(/^[a-zA-Z0-9-]+$/, 'Usa solo letras (a-Z), números o -'),
 });
 
-const inputClass = 'bg-stone-100 border border-stone-300 rounded-lg px-3.5 py-2 text-slate-800';
+const inputClass = 'bg-stone-100 border border-stone-300 rounded-lg px-3 py-2 text-slate-800';
 
 export default function Formulario({ title, buttonText, isRegister = false }) {
   const router = useRouter();
@@ -28,21 +28,18 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
 
   const schema = isRegister ? registerSchema : loginSchema;
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
+  const {register, handleSubmit, formState: { errors, isSubmitting }} = 
+  useForm({
     resolver: zodResolver(schema),
     defaultValues: {
       email: '',
       password: '',
-      ...(isRegister ? { username: '' } : {}),
+      ...(isRegister && { username: '' }), // Si es un registro añadimos el campo del nombre
     },
   });
 
   async function onSubmit(values) {
-    setServerError('');
+    setServerError(''); // Por cada envio reiniciamos los errores que habían
 
     try {
       const res = await fetch('/api/auth', {
@@ -56,6 +53,7 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
 
       const data = await res.json();
 
+      // Si el servidor nos da error, lo guardamos
       if (!res.ok) {
         setServerError(data.error || 'No se pudo completar la operación');
         return;
@@ -63,6 +61,7 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
 
       router.push(`/user/${data.slug}`);
     } catch {
+      // Si la api no responde, lo guardamos y mostramos
       setServerError('Error de red al contactar con /api/auth');
     }
   }
@@ -74,12 +73,12 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
       </h1>
 
       {serverError && (
-        <p className="text-sm text-rose-700 bg-rose-100 border border-rose-300 rounded-lg px-3.5 py-2">
+        <p className="text-sm text-rose-700 bg-rose-100 border border-rose-300 rounded-lg px-3 py-2">
           {serverError}
         </p>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         {/* En el caso de que sea un registro, se añade el campo del nombre */}
         {isRegister && (
           <div className="flex flex-col gap-1.5">
@@ -89,17 +88,18 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
             <input
               type="text"
               id="username"
-              {...register('username')}
               className={inputClass}
+              {...register('username')}
             />
             {errors.username && (
-              <span className="text-xs text-rose-700">
+              <p className="text-xs text-rose-700">
                 {errors.username.message}
-              </span>
+              </p>
             )}
           </div>
         )}
 
+        {/* Campo de correo */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="email" className="text-sm font-medium text-slate-700">
             Correo electrónico
@@ -107,16 +107,17 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
           <input
             type="email"
             id="email"
-            {...register('email')}
             className={inputClass}
+            {...register('email')}
           />
           {errors.email && (
-            <span className="text-xs text-rose-700">
+            <p className="text-xs text-rose-700">
               {errors.email.message}
-            </span>
+            </p>
           )}
         </div>
 
+        {/* Campo de contraseña */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="password" className="text-sm font-medium text-slate-700">
             Contraseña
@@ -124,21 +125,18 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
           <input
             type="password"
             id="password"
-            {...register('password')}
             className={inputClass}
+            {...register('password')}
           />
           {errors.password && (
-            <span className="text-xs text-rose-700">
+            <p className="text-xs text-rose-700">
               {errors.password.message}
-            </span>
+            </p>
           )}
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="mt-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-stone-50 font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer"
-        >
+        {/* Botón de enviar formulario */}
+        <button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700 text-stone-50 font-semibold py-2 px-4 rounded-lg">
           {isSubmitting ? 'Enviando...' : buttonText}
         </button>
       </form>

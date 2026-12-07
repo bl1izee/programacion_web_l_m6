@@ -6,7 +6,7 @@ const API_URL = 'http://localhost:3001/users';
 
 const loginSchema = z.object({
   mode: z.literal('login'),
-  email: z.string().email('Correo electrónico no válido'),
+  email: z.email('Correo electrónico no válido'),
   password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
 });
 
@@ -18,7 +18,7 @@ const registerSchema = z.object({
     .toLowerCase()
     .min(3, 'El usuario debe tener al menos 3 caracteres')
     .regex(/^[a-zA-Z0-9-]+$/, 'Usa solo letras (a-Z), números o -'),
-  email: z.string().email('Correo electrónico no válido'),
+  email: z.email('Correo electrónico no válido'),
   password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
 });
 
