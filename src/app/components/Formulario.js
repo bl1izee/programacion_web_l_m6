@@ -20,7 +20,7 @@ const registerSchema = loginSchema.extend({
     .regex(/^[a-zA-Z0-9-]+$/, 'Usa solo letras (a-Z), números o -'),
 });
 
-const inputClass = 'bg-stone-100 border border-stone-300 rounded-lg px-3 py-2 text-slate-800';
+const inputClass = 'bg-stone-100 border border-stone-300 rounded-lg px-3 py-2';
 
 export default function Formulario({ title, buttonText, isRegister = false }) {
   const router = useRouter();
@@ -55,7 +55,7 @@ export default function Formulario({ title, buttonText, isRegister = false }) {
 
       // Si el servidor nos da error, lo guardamos
       if (!res.ok) {
-        setServerError(data.error || 'No se pudo completar la operación');
+        setServerError(data.error);
         return;
       }
 

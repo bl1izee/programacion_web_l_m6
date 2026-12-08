@@ -23,6 +23,7 @@ const registerSchema = z.object({
   password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
 });
 
+// Para esto me ha ayudado la IA
 // sirve para validar un objeto que puede tener distintas formas según el valor. Si mode === 'login', entonces guarda el esquema de login y, lo mismo para register
 const authSchema = z.discriminatedUnion('mode', [loginSchema, registerSchema]);
 
@@ -45,6 +46,7 @@ export async function POST(request) {
     // Deserializamos el cuerpo de la petición (de JSON a objeto JS)
     const body = await request.json();
 
+    // Ayuda de IA para esto
     // Valida los datos recibidos en body contra tu esquema de Zod (authSchema) sin lanzar una excepción si algo falla
     const parsed = authSchema.safeParse(body);
 
@@ -58,7 +60,7 @@ export async function POST(request) {
 
     const data = parsed.data; // Extrae y guarda los datos ya validados por Zod
     const users = await getCachedUsers(); // Obtenemos los usuarios
-
+    console.log(data)
     // Modo login
     if (data.mode === 'login') {
       // find() recorre la lista en busca del primer elemento que cumpla la condición
@@ -106,14 +108,11 @@ export async function POST(request) {
       );
     }
 
-    // Deserializamos la respuesta (de JSON a objeto JS)
-    const createdUser = await createRes.json();
-
     // Invalida la caché etiquetada como 'users' tras crear uno nuevo
     revalidateTag('users');
 
     // Devolvemos el slug del usuario creado (status 200 por defecto)
-    return NextResponse.json({ slug: createdUser.username });
+    return NextResponse.json({ slug: data.username });
   } catch {
     // En caso de un error desconocido devolvemos error interno en el servidor
     return NextResponse.json(

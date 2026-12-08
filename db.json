@@ -1,12 +1,6 @@
 {
   "users": [
     {
-      "id": "1",
-      "username": "ana",
-      "email": "ana@ejemplo.com",
-      "password": "password123"
-    },
-    {
       "username": "pablo-guachi",
       "email": "pablo@test.com",
       "password": "123456",
@@ -35,6 +29,18 @@
       "email": "test4@gmail.com",
       "password": "test123456",
       "id": "pbuhg-kYpWc"
+    },
+    {
+      "username": "test5",
+      "email": "test5@gmail.com",
+      "password": "test123456",
+      "id": "OedmNRc1SL0"
+    },
+    {
+      "username": "test7",
+      "email": "test7@gmail.com",
+      "password": "test123456",
+      "id": "g9URhOEgGmM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
