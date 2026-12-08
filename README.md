@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Programacion_web_l_m6
 
-## Getting Started
+Esta aplicación web permite a los usuarios registrarse e iniciar sesión mediante formularios. Una vez autenticados, pueden acceder a su perfil personal, donde se muestra la información de su cuenta. Se utiliza Next.js para desarrollar la aplicación y json-server para almacenar los usuarios.
 
-First, run the development server:
+**Ver proyecto:** [https://programacion-web-l-m6-xi.vercel.app/login](https://programacion-web-l-m6-xi.vercel.app/login)
+
+## Cómo probarlo
+
+1. Clona el repositorio.
+2. Instala las dependencias con:
+
+```bash
+npm install
+```
+
+3. Arranca json-server en un terminal:
+
+```bash
+npx json-server db.json --port 3001
+```
+
+4. Arranca el servidor de Next.js en otro terminal:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Abre la página en el navegador mediante el puerto local que proporciona Next.js (normalmente `http://localhost:3000`).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Uso de IA
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Se ha utilizado ChatGPT como apoyo para resolver dudas, analizar errores y revisar posibles mejoras. Las propuestas se revisan y prueban antes de incorporarlas al proyecto.
 
-## Learn More
+Hice uso de la IA para comprender mejor algunas funcionalidades de Zod, como `safeParse()` y `discriminatedUnion()`, y para resolver dudas sobre la navegación entre páginas utilizando `router.push()`.
 
-To learn more about Next.js, take a look at the following resources:
+## Autopsia
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Una de las decisiones que he tenido que tomar ha sido cómo organizar los formularios de inicio de sesión y registro. Finalmente, decidí utilizar un único componente reutilizable (`Formulario.js`), que cambia sus campos y validaciones dependiendo de si se trata de un registro o de un inicio de sesión.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. También he tenido que implementar la validación tanto en el cliente como en el servidor para evitar que se envíen datos incorrectos a la API y controlar situaciones como usuarios o correos electrónicos duplicados.

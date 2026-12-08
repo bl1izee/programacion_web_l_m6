@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-const API_URL = 'http://localhost:3001/users';
+const API_URL = process.env.JSON_SERVER_URL || 'http://localhost:3001/users';
 
 // Devuelve el usuario que coincida con el nombre del slug, para después imprimir sus datos
 async function getUserBySlug(slug) {

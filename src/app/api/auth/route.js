@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
 
-const API_URL = 'http://localhost:3001/users';
+const API_URL = process.env.JSON_SERVER_URL || 'http://localhost:3001/users';
 
 // z.literal exige que un dato coincida con un valor fijo y exacto
 const loginSchema = z.object({
