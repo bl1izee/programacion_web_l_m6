@@ -25,28 +25,10 @@
       "id": "ItBY0uD-Qeg"
     },
     {
-      "username": "test4",
-      "email": "test4@gmail.com",
+      "username": "test55",
+      "email": "test55@gmail.com",
       "password": "test123456",
-      "id": "pbuhg-kYpWc"
-    },
-    {
-      "username": "test5",
-      "email": "test5@gmail.com",
-      "password": "test123456",
-      "id": "OedmNRc1SL0"
-    },
-    {
-      "username": "test7",
-      "email": "test7@gmail.com",
-      "password": "test123456",
-      "id": "g9URhOEgGmM"
-    },
-    {
-      "username": "test9",
-      "email": "test9@gmail.com",
-      "password": "test123456",
-      "id": "BmlldYPK4Hc"
+      "id": "lrtvalkUs8k"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

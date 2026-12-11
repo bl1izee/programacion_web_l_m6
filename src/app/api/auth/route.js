@@ -60,7 +60,7 @@ export async function POST(request) {
 
     const data = parsed.data; // Extrae y guarda los datos ya validados por Zod
     const users = await getCachedUsers(); // Obtenemos los usuarios
-    console.log(data)
+    
     // Modo login
     if (data.mode === 'login') {
       // find() recorre la lista en busca del primer elemento que cumpla la condición
